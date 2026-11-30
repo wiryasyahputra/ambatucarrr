@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -139,11 +138,62 @@
       background: rgba(56, 189, 248, 0.05);
     }
 
+    .matrix-wrap {
+      overflow-x: auto;
+      margin: 10px 0 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .matrix-wrap table {
+      margin: 0;
+    }
+
+    .matrix-table th, .matrix-table td {
+      text-align: center;
+      white-space: nowrap;
+      padding: 7px 9px;
+    }
+
+    .matrix-table th:first-child, .matrix-table td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: #0b1426;
+      z-index: 1;
+    }
+
+    .matrix-table thead th:first-child {
+      background: #101e38;
+      z-index: 2;
+    }
+
+    .cell-rel {
+      background: rgba(29, 78, 216, 0.28);
+      color: #7dd3fc;
+      font-weight: bold;
+    }
+
+    .cell-self {
+      background: rgba(15, 23, 42, 0.85);
+      color: #475569;
+    }
+
     .box {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
+    }
+
+    .note-box {
+      background: rgba(16, 30, 56, 0.65);
+      border-left: 3px solid var(--blue-accent);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 10px 0 14px;
+      color: var(--text-main);
+      font-size: 13.5px;
     }
 
     .sub-tabs {
@@ -158,6 +208,126 @@
       padding-top: 12px;
       margin-top: 14px;
     }
+
+    .diagram-showcase {
+      background: linear-gradient(160deg, #091120 0%, #060911 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0 18px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.65);
+    }
+
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .diagram-frame {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b1324;
+    }
+
+    .diagram-frame img {
+      display: block;
+      width: 100%;
+      max-height: 540px;
+      object-fit: contain;
+      cursor: zoom-in;
+      filter: contrast(1.04) saturate(1.06);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      border: 1px solid var(--blue-accent);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .erd-grid, .lrs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .erd-card, .lrs-card {
+      background: #080d18;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .erd-card-title, .lrs-card-title {
+      font-weight: bold;
+      color: var(--blue-accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .erd-attrs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .attr-pill {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #101e38;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .attr-key {
+      border-color: var(--blue-accent);
+      color: #7dd3fc;
+      font-weight: bold;
+    }
+
+    .lrs-card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 12.5px;
+    }
+
+    .lrs-card li {
+      padding: 2px 0;
+      color: var(--text-main);
+    }
+
+    .pk { color: #38bdf8; font-weight: bold; }
+    .fk { color: #60a5fa; font-style: italic; }
 
     form {
       display: grid;
@@ -207,29 +377,38 @@
   </div>
 
   <nav id="nav-bar">
-    <button data-page="profil" onclick="showPage('profil')">Profil &amp; Tabel</button>
+    <button data-page="profil" onclick="showPage('profil')">Profil</button>
     <button data-page="dokumen_pendukung" onclick="showPage('dokumen_pendukung')">Dokumen Pendukung</button>
+    <button data-page="erd" onclick="showPage('erd')">ERD</button>
+    <button data-page="lrs" onclick="showPage('lrs')">LRS</button>
+    <button data-page="matriks" onclick="showPage('matriks')">Matriks</button>
     <button data-page="normalisasi" onclick="showPage('normalisasi')">Normalisasi (1NF - 3NF)</button>
   </nav>
 
   <div id="content"></div>
 
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Preview Diagram AMBATUCAR" />
+  </div>
+
   <script>
     const state = {
       page: 'profil',
       docFilter: 'semua',
+      erdImageSrc: 'image.jpg',
+      lrsImageSrc: 'image.png',
       data_customer: [],
       data_unit: [],
       data_pembelian_mobil: [],
       data_penjualan: [
         { id_penjualan: 'PJ001', nama_customer: 'Andi', mobil: 'Honda Civic', pembayaran: 'Transfer', id_customer: 'C001', kd_unit: 'U001', harga_jual: 250000000 },
-        { id_penjualan: 'PJ001', nama_customer: 'Andi', mobil: 'Honda Civic', pembayaran: 'Tunai', id_customer: 'C001', kd_unit: 'U001', harga_jual: 250000000 },
-        { id_penjualan: 'PJ002', nama_customer: 'Budi', mobil: 'Toyota Avanza', pembayaran: 'Transfer', id_customer: 'C002', kd_unit: 'U002', harga_jual: 180000000 },
-        { id_penjualan: 'PJ003', nama_customer: 'Andi', mobil: 'Toyota Innova', pembayaran: '', id_customer: 'C001', kd_unit: 'U003', harga_jual: 220000000 }
+        { id_penjualan: 'PJ002', nama_customer: 'Budi', mobil: 'Toyota Avanza', pembayaran: 'Tunai', id_customer: 'C002', kd_unit: 'U002', harga_jual: 180000000 },
+        { id_penjualan: 'PJ003', nama_customer: 'Citra', mobil: 'Toyota Innova', pembayaran: 'Transfer', id_customer: 'C003', kd_unit: 'U003', harga_jual: 220000000 },
+        { id_penjualan: 'PJ004', nama_customer: 'Dedi', mobil: 'Suzuki Ertiga', pembayaran: 'Tunai', id_customer: 'C004', kd_unit: 'U004', harga_jual: 165000000 }
       ],
       data_pembayaran: [
-        { id_pembayaran: 'PB001', id_penjualan: 'PJ001', tanggal_pembayaran: '10/11/2026', metode_pembayaran: 'Transfer', jumlah_bayar: 100000000, no_kwitansi: 'K001', tanggal_kwitansi: '10/11/2026' },
-        { id_pembayaran: 'PB002', id_penjualan: 'PJ001', tanggal_pembayaran: '15/11/2026', metode_pembayaran: 'Tunai', jumlah_bayar: 150000000, no_kwitansi: 'K002', tanggal_kwitansi: '15/11/2026' }
+        { id_pembayaran: 'PB001', id_penjualan: 'PJ001', tanggal_pembayaran: '10/11/2026', metode_pembayaran: 'Transfer', jumlah_bayar: 250000000, no_kwitansi: 'K001', tanggal_kwitansi: '10/11/2026' },
+        { id_pembayaran: 'PB002', id_penjualan: 'PJ002', tanggal_pembayaran: '15/11/2026', metode_pembayaran: 'Tunai', jumlah_bayar: 180000000, no_kwitansi: 'K002', tanggal_kwitansi: '15/11/2026' }
       ],
       data_pemesanan: [],
       data_pengiriman: [],
@@ -250,121 +429,381 @@
       ['8', 'kwitansi', 'Menyimpan data bukti pembayaran']
     ];
 
+    const daftarTabel8 = [
+      'data_customer',
+      'data_unit',
+      'data_pembelian_mobil',
+      'data_penjualan',
+      'data_pembayaran',
+      'data_pemesanan',
+      'data_pengiriman',
+      'kwitansi'
+    ];
+
+    const relasiMatriksMap = {
+      'data_customer|data_penjualan': '1:N',
+      'data_penjualan|data_customer': 'N:1',
+      'data_customer|data_pemesanan': '1:N',
+      'data_pemesanan|data_customer': 'N:1',
+      'data_unit|data_pembelian_mobil': '1:N',
+      'data_pembelian_mobil|data_unit': 'N:1',
+      'data_unit|data_penjualan': '1:N',
+      'data_penjualan|data_unit': 'N:1',
+      'data_unit|data_pemesanan': '1:N',
+      'data_pemesanan|data_unit': 'N:1',
+      'data_penjualan|data_pemesanan': '1:N',
+      'data_pemesanan|data_penjualan': 'N:1',
+      'data_penjualan|data_pembayaran': '1:N',
+      'data_pembayaran|data_penjualan': 'N:1',
+      'data_penjualan|data_pengiriman': '1:N',
+      'data_pengiriman|data_penjualan': 'N:1',
+      'data_pembayaran|kwitansi': '1:1',
+      'kwitansi|data_pembayaran': '1:1'
+    };
+
+    const ringkasanMatriks = [
+      ['data_customer', 'id_customer', 'data_penjualan, data_pemesanan', '1:N'],
+      ['data_unit', 'kd_unit', 'data_pembelian_mobil, data_penjualan, data_pemesanan', '1:N'],
+      ['data_pembelian_mobil', 'id_pembelian', 'data_unit (via kd_unit)', 'N:1'],
+      ['data_penjualan', 'id_penjualan', 'data_customer, data_unit, data_pemesanan, data_pembayaran, data_pengiriman', 'N:1 / 1:N'],
+      ['data_pemesanan', 'id_pemesanan', 'data_customer, data_unit, data_penjualan', 'N:1'],
+      ['data_pembayaran', 'id_pembayaran', 'data_penjualan (N:1), kwitansi (1:1)', 'N:1 / 1:1'],
+      ['data_pengiriman', 'id_pengiriman', 'data_penjualan (via id_penjualan)', 'N:1'],
+      ['kwitansi', 'id_kwitansi', 'data_pembayaran (via id_pembayaran)', '1:1']
+    ];
+
+    const erdEntities = [
+      {
+        entity: 'data_customer',
+        attrs: [
+          { name: 'id_customer', key: true },
+          { name: 'nama_customer', key: false },
+          { name: 'alamat', key: false },
+          { name: 'no_rek', key: false },
+          { name: 'no_telp', key: false },
+          { name: 'email', key: false }
+        ]
+      },
+      {
+        entity: 'data_unit',
+        attrs: [
+          { name: 'kd_unit', key: true },
+          { name: 'nama_mobil', key: false },
+          { name: 'merk', key: false },
+          { name: 'model', key: false },
+          { name: 'tahun', key: false },
+          { name: 'harga_jual', key: false }
+        ]
+      },
+      {
+        entity: 'data_pembelian_mobil',
+        attrs: [
+          { name: 'id_pembelian', key: true },
+          { name: 'kd_unit', key: false },
+          { name: 'nama_penjual', key: false },
+          { name: 'alamat_penjual', key: false },
+          { name: 'no_telp', key: false },
+          { name: 'tanggal_pembelian', key: false },
+          { name: 'harga_beli', key: false },
+          { name: 'kondisi_mobil', key: false },
+          { name: 'status_pembelian', key: false }
+        ]
+      },
+      {
+        entity: 'data_penjualan',
+        attrs: [
+          { name: 'id_penjualan', key: true },
+          { name: 'id_customer', key: false },
+          { name: 'kd_unit', key: false },
+          { name: 'tanggal_penjualan', key: false },
+          { name: 'harga_jual', key: false },
+          { name: 'status_penjualan', key: false }
+        ]
+      },
+      {
+        entity: 'data_pemesanan',
+        attrs: [
+          { name: 'id_pemesanan', key: true },
+          { name: 'id_customer', key: false },
+          { name: 'kd_unit', key: false },
+          { name: 'tanggal_pemesanan', key: false },
+          { name: 'uang_muka', key: false },
+          { name: 'status_pemesanan', key: false },
+          { name: 'id_penjualan', key: false },
+          { name: 'harga_pemesanan', key: false }
+        ]
+      },
+      {
+        entity: 'data_pembayaran',
+        attrs: [
+          { name: 'id_pembayaran', key: true },
+          { name: 'id_penjualan', key: false },
+          { name: 'tanggal_pembayaran', key: false },
+          { name: 'metode_pembayaran', key: false },
+          { name: 'jumlah_bayar', key: false },
+          { name: 'status_pembayaran', key: false }
+        ]
+      },
+      {
+        entity: 'data_pengiriman',
+        attrs: [
+          { name: 'id_pengiriman', key: true },
+          { name: 'id_penjualan', key: false },
+          { name: 'tanggal_pengiriman', key: false },
+          { name: 'alamat_pengiriman', key: false },
+          { name: 'nama_penerima', key: false },
+          { name: 'no_telp_penerima', key: false },
+          { name: 'status_pengiriman', key: false }
+        ]
+      },
+      {
+        entity: 'kwitansi',
+        attrs: [
+          { name: 'id_kwitansi', key: true },
+          { name: 'id_pembayaran', key: false },
+          { name: 'no_kwitansi', key: false },
+          { name: 'tanggal_kwitansi', key: false },
+          { name: 'nama_pembayar', key: false },
+          { name: 'jumlah_bayar', key: false },
+          { name: 'keterangan', key: false }
+        ]
+      }
+    ];
+
+    const erdRelasi = [
+      ['data_customer', 'melakukan', 'data_penjualan', 'one to many'],
+      ['data_unit', 'dijual', 'data_penjualan', 'one to many'],
+      ['data_unit', 'dibeli dari', 'data_pembelian_mobil', 'one to many'],
+      ['data_penjualan', 'terkait', 'data_pemesanan', 'one to many'],
+      ['data_penjualan', 'memiliki', 'data_pembayaran', 'one to many'],
+      ['data_penjualan', 'dikirim melalui', 'data_pengiriman', 'one to many'],
+      ['data_pembayaran', 'menghasilkan', 'kwitansi', 'one to one']
+    ];
+
+    const lrsEntities = [
+      {
+        table: 'data_customer',
+        fields: [
+          '<span class="pk">PK</span> id_customer : char(6)',
+          'nama_customer : char(200)',
+          'alamat : char(250)',
+          'no_rek : int(8)',
+          'no_telp : int(12)',
+          'email : char(50)'
+        ]
+      },
+      {
+        table: 'data_unit',
+        fields: [
+          '<span class="pk">PK</span> kd_unit : char(6)',
+          'nama_mobil : char(25)',
+          'merk : char(25)',
+          'model : char(10)',
+          'tahun : int(4)',
+          'harga_jual : decimal(15,2)'
+        ]
+      },
+      {
+        table: 'data_pembelian_mobil',
+        fields: [
+          '<span class="pk">PK</span> id_pembelian : char(6)',
+          '<span class="fk">FK</span> kd_unit : char(6)',
+          'nama_penjual : char(100)',
+          'alamat_penjual : char(250)',
+          'no_telp : varchar(15)',
+          'tanggal_pembelian : date',
+          'harga_beli : decimal(15,2)',
+          'kondisi_mobil : char(50)',
+          'status_pembelian : char(30)'
+        ]
+      },
+      {
+        table: 'data_penjualan',
+        fields: [
+          '<span class="pk">PK</span> id_penjualan : char(6)',
+          '<span class="fk">FK</span> id_customer : char(6)',
+          '<span class="fk">FK</span> kd_unit : char(6)',
+          'tanggal_penjualan : date',
+          'harga_jual : decimal(15,2)',
+          'status_pembjualan : char(30)'
+        ]
+      },
+      {
+        table: 'data_pemesanan',
+        fields: [
+          '<span class="pk">PK</span> id_pemesanan : char(6)',
+          '<span class="fk">FK</span> id_customer : char(6)',
+          '<span class="fk">FK</span> kd_unit : char(6)',
+          'tanggal_pemesanan : date',
+          'uang_muka : decimal(15,2)',
+          'status_pemesanan : char(30)',
+          '<span class="fk">FK</span> id_penjualan : char(6)'
+        ]
+      },
+      {
+        table: 'data_pembayaran',
+        fields: [
+          '<span class="pk">PK</span> id_pembayaran : char(6)',
+          '<span class="fk">FK</span> id_penjualan : char(6)',
+          'tanggal_pembayaran : date',
+          'metode_pembayaran : char(30)',
+          'jumlah_bayar : decimal(15,2)',
+          'status_pembayaran : char(30)'
+        ]
+      },
+      {
+        table: 'data_pengiriman',
+        fields: [
+          '<span class="pk">PK</span> id_pengiriman : char(6)',
+          '<span class="fk">FK</span> id_penjualan : char(6)',
+          'tanggal_pengiriman : date',
+          'alamat_pengiriman : char(250)',
+          'nama_penerima : char(100)',
+          'no_telp_penerima : varchar(15)',
+          'status_pengiriman : char(30)'
+        ]
+      },
+      {
+        table: 'kwitansi',
+        fields: [
+          '<span class="pk">PK</span> id_kwitansi : char(6)',
+          '<span class="fk">FK</span> id_pembayaran : char(6)',
+          'no_kwitansi : char(15)',
+          'tanggal_kwitansi : date',
+          'nama_pembayar : char(100)',
+          'keterangan : char(250)',
+          'jumlah_bayar : decimal(15,2)'
+        ]
+      }
+    ];
+
+    const lrsRelasi = [
+      ['data_customer.id_customer', 'data_penjualan.id_customer', 'Customer melakukan penjualan'],
+      ['data_customer.id_customer', 'data_pemesanan.id_customer', 'Customer membuat pemesanan'],
+      ['data_unit.kd_unit', 'data_pembelian_mobil.kd_unit', 'Unit dibeli dari pemilik sebelumnya'],
+      ['data_unit.kd_unit', 'data_penjualan.kd_unit', 'Unit dijual dalam transaksi penjualan'],
+      ['data_unit.kd_unit', 'data_pemesanan.kd_unit', 'Unit terkait pada pemesanan'],
+      ['data_penjualan.id_penjualan', 'data_pemesanan.id_penjualan', 'Pemesanan terkait dengan penjualan'],
+      ['data_penjualan.id_penjualan', 'data_pembayaran.id_penjualan', 'Penjualan memiliki pembayaran'],
+      ['data_penjualan.id_penjualan', 'data_pengiriman.id_penjualan', 'Penjualan dikirim melalui pengiriman'],
+      ['data_pembayaran.id_pembayaran', 'kwitansi.id_pembayaran', 'Pembayaran menghasilkan kwitansi']
+    ];
+
     const nf1Sebelum = [
       ['PJ001', 'Andi', 'Honda Civic', 'Transfer, Tunai'],
       ['PJ002', 'Budi', 'Toyota Avanza', 'Transfer'],
-      ['PJ003', 'Andi', 'Toyota Innova', 'Transfer, Tunai'],
-      ['PJ004', 'Budi', 'Honda Civic', 'Tunai'],
-      ['PJ005', 'Andi', 'Toyota Avanza', 'Transfer, Tunai'],
-      ['PJ006', 'Budi', 'Toyota Innova', 'Transfer'],
-      ['PJ007', 'Andi', 'Honda Civic', 'Transfer'],
-      ['PJ008', 'Budi', 'Toyota Avanza', 'Transfer, Tunai'],
-      ['PJ009', 'Andi', 'Toyota Innova', 'Tunai'],
-      ['PJ010', 'Budi', 'Honda Civic', 'Transfer, Tunai']
+      ['PJ003', 'Citra', 'Toyota Innova', 'Transfer, Tunai'],
+      ['PJ004', 'Dedi', 'Suzuki Ertiga', 'Tunai'],
+      ['PJ005', 'Eka', 'Mitsubishi Xpander', 'Transfer, Tunai'],
+      ['PJ006', 'Fajar', 'Daihatsu Xenia', 'Transfer'],
+      ['PJ007', 'Gina', 'Honda Jazz', 'Transfer'],
+      ['PJ008', 'Hadi', 'Toyota Rush', 'Transfer, Tunai'],
+      ['PJ009', 'Indra', 'Mazda 2', 'Tunai'],
+      ['PJ010', 'Joko', 'Nissan Livina', 'Transfer, Tunai']
     ];
 
     const nf1Sesudah = [
       ['PJ001', 'Andi', 'Honda Civic', 'Transfer'],
-      ['PJ001', 'Andi', 'Honda Civic', 'Tunai'],
-      ['PJ002', 'Budi', 'Toyota Avanza', 'Transfer'],
-      ['PJ003', 'Andi', 'Toyota Innova', 'Transfer'],
-      ['PJ003', 'Andi', 'Toyota Innova', 'Tunai'],
-      ['PJ004', 'Budi', 'Honda Civic', 'Tunai'],
-      ['PJ005', 'Andi', 'Toyota Avanza', 'Transfer'],
-      ['PJ005', 'Andi', 'Toyota Avanza', 'Tunai'],
-      ['PJ006', 'Budi', 'Toyota Innova', 'Transfer'],
-      ['PJ007', 'Andi', 'Honda Civic', 'Transfer']
+      ['PJ002', 'Budi', 'Toyota Avanza', 'Tunai'],
+      ['PJ003', 'Citra', 'Toyota Innova', 'Transfer'],
+      ['PJ004', 'Dedi', 'Suzuki Ertiga', 'Tunai'],
+      ['PJ005', 'Eka', 'Mitsubishi Xpander', 'Transfer'],
+      ['PJ006', 'Fajar', 'Daihatsu Xenia', 'Tunai'],
+      ['PJ007', 'Gina', 'Honda Jazz', 'Transfer'],
+      ['PJ008', 'Hadi', 'Toyota Rush', 'Tunai'],
+      ['PJ009', 'Indra', 'Mazda 2', 'Transfer'],
+      ['PJ010', 'Joko', 'Nissan Livina', 'Tunai']
     ];
 
     const nf2Sebelum = [
       ['PJ001', 'C001', 'Andi', 'U001', 'Honda Civic', '250000000'],
       ['PJ002', 'C002', 'Budi', 'U002', 'Toyota Avanza', '180000000'],
-      ['PJ003', 'C001', 'Andi', 'U003', 'Toyota Innova', '220000000'],
-      ['PJ004', 'C002', 'Budi', 'U001', 'Honda Civic', '250000000'],
-      ['PJ005', 'C001', 'Andi', 'U002', 'Toyota Avanza', '180000000'],
-      ['PJ006', 'C002', 'Budi', 'U003', 'Toyota Innova', '220000000'],
-      ['PJ007', 'C001', 'Andi', 'U001', 'Honda Civic', '250000000'],
-      ['PJ008', 'C002', 'Budi', 'U002', 'Toyota Avanza', '180000000'],
-      ['PJ009', 'C001', 'Andi', 'U003', 'Toyota Innova', '220000000'],
-      ['PJ010', 'C002', 'Budi', 'U001', 'Honda Civic', '250000000']
+      ['PJ003', 'C003', 'Citra', 'U003', 'Toyota Innova', '220000000'],
+      ['PJ004', 'C004', 'Dedi', 'U004', 'Suzuki Ertiga', '165000000'],
+      ['PJ005', 'C005', 'Eka', 'U005', 'Mitsubishi Xpander', '210000000'],
+      ['PJ006', 'C006', 'Fajar', 'U006', 'Daihatsu Xenia', '155000000'],
+      ['PJ007', 'C007', 'Gina', 'U007', 'Honda Jazz', '195000000'],
+      ['PJ008', 'C008', 'Hadi', 'U008', 'Toyota Rush', '205000000'],
+      ['PJ009', 'C009', 'Indra', 'U009', 'Mazda 2', '175000000'],
+      ['PJ010', 'C010', 'Joko', 'U010', 'Nissan Livina', '160000000']
     ];
 
     const nf2Customer = [
       ['C001', 'Andi'],
       ['C002', 'Budi'],
-      ['C003', 'Andi'],
-      ['C004', 'Budi'],
-      ['C005', 'Andi'],
-      ['C006', 'Budi'],
-      ['C007', 'Andi'],
-      ['C008', 'Budi'],
-      ['C009', 'Andi'],
-      ['C010', 'Budi']
+      ['C003', 'Citra'],
+      ['C004', 'Dedi'],
+      ['C005', 'Eka'],
+      ['C006', 'Fajar'],
+      ['C007', 'Gina'],
+      ['C008', 'Hadi'],
+      ['C009', 'Indra'],
+      ['C010', 'Joko']
     ];
 
     const nf2Unit = [
       ['U001', 'Honda Civic', '250000000'],
       ['U002', 'Toyota Avanza', '180000000'],
       ['U003', 'Toyota Innova', '220000000'],
-      ['U004', 'Honda Civic', '250000000'],
-      ['U005', 'Toyota Avanza', '180000000'],
-      ['U006', 'Toyota Innova', '220000000'],
-      ['U007', 'Honda Civic', '250000000'],
-      ['U008', 'Toyota Avanza', '180000000'],
-      ['U009', 'Toyota Innova', '220000000'],
-      ['U010', 'Honda Civic', '250000000']
+      ['U004', 'Suzuki Ertiga', '165000000'],
+      ['U005', 'Mitsubishi Xpander', '210000000'],
+      ['U006', 'Daihatsu Xenia', '155000000'],
+      ['U007', 'Honda Jazz', '195000000'],
+      ['U008', 'Toyota Rush', '205000000'],
+      ['U009', 'Mazda 2', '175000000'],
+      ['U010', 'Nissan Livina', '160000000']
     ];
 
     const nf2Penjualan = [
       ['PJ001', 'C001', 'U001'],
       ['PJ002', 'C002', 'U002'],
-      ['PJ003', 'C001', 'U003'],
-      ['PJ004', 'C002', 'U001'],
-      ['PJ005', 'C001', 'U002'],
-      ['PJ006', 'C002', 'U003'],
-      ['PJ007', 'C001', 'U001'],
-      ['PJ008', 'C002', 'U002'],
-      ['PJ009', 'C001', 'U003'],
-      ['PJ010', 'C002', 'U001']
+      ['PJ003', 'C003', 'U003'],
+      ['PJ004', 'C004', 'U004'],
+      ['PJ005', 'C005', 'U005'],
+      ['PJ006', 'C006', 'U006'],
+      ['PJ007', 'C007', 'U007'],
+      ['PJ008', 'C008', 'U008'],
+      ['PJ009', 'C009', 'U009'],
+      ['PJ010', 'C010', 'U010']
     ];
 
     const nf3Sebelum = [
-      ['PB001', 'PJ001', '10/11/2026', 'Transfer', '100000000', 'K001', '10/11/2026'],
-      ['PB002', 'PJ001', '15/11/2026', 'Tunai', '150000000', 'K002', '15/11/2026'],
-      ['PB003', 'PJ002', '10/11/2026', 'Transfer', '180000000', 'K003', '10/11/2026'],
-      ['PB004', 'PJ003', '15/11/2026', 'Tunai', '100000000', 'K004', '15/11/2026'],
-      ['PB005', 'PJ003', '10/11/2026', 'Transfer', '120000000', 'K005', '10/11/2026'],
-      ['PB006', 'PJ004', '15/11/2026', 'Transfer', '250000000', 'K006', '15/11/2026'],
-      ['PB007', 'PJ005', '10/11/2026', 'Tunai', '180000000', 'K007', '10/11/2026'],
-      ['PB008', 'PJ006', '15/11/2026', 'Transfer', '220000000', 'K008', '15/11/2026'],
-      ['PB009', 'PJ007', '10/11/2026', 'Tunai', '250000000', 'K009', '10/11/2026'],
-      ['PB010', 'PJ008', '15/11/2026', 'Transfer', '180000000', 'K010', '15/11/2026']
+      ['PB001', 'PJ001', '10/11/2026', 'Transfer', '250000000', 'K001', '10/11/2026'],
+      ['PB002', 'PJ002', '11/11/2026', 'Tunai', '180000000', 'K002', '11/11/2026'],
+      ['PB003', 'PJ003', '12/11/2026', 'Transfer', '220000000', 'K003', '12/11/2026'],
+      ['PB004', 'PJ004', '13/11/2026', 'Tunai', '165000000', 'K004', '13/11/2026'],
+      ['PB005', 'PJ005', '14/11/2026', 'Transfer', '210000000', 'K005', '14/11/2026'],
+      ['PB006', 'PJ006', '15/11/2026', 'Tunai', '155000000', 'K006', '15/11/2026'],
+      ['PB007', 'PJ007', '16/11/2026', 'Transfer', '195000000', 'K007', '16/11/2026'],
+      ['PB008', 'PJ008', '17/11/2026', 'Tunai', '205000000', 'K008', '17/11/2026'],
+      ['PB009', 'PJ009', '18/11/2026', 'Transfer', '175000000', 'K009', '18/11/2026'],
+      ['PB010', 'PJ010', '19/11/2026', 'Tunai', '160000000', 'K010', '19/11/2026']
     ];
 
     const nf3Pembayaran = [
-      ['PB001', 'PJ001', '10/11/2026', 'Transfer', '100000000'],
-      ['PB002', 'PJ001', '15/11/2026', 'Tunai', '150000000'],
-      ['PB003', 'PJ002', '10/11/2026', 'Transfer', '180000000'],
-      ['PB004', 'PJ003', '15/11/2026', 'Tunai', '100000000'],
-      ['PB005', 'PJ003', '10/11/2026', 'Transfer', '120000000'],
-      ['PB006', 'PJ004', '15/11/2026', 'Transfer', '250000000'],
-      ['PB007', 'PJ005', '10/11/2026', 'Tunai', '180000000'],
-      ['PB008', 'PJ006', '15/11/2026', 'Transfer', '220000000'],
-      ['PB009', 'PJ007', '10/11/2026', 'Tunai', '250000000'],
-      ['PB010', 'PJ008', '15/11/2026', 'Transfer', '180000000']
+      ['PB001', 'PJ001', '10/11/2026', 'Transfer', '250000000'],
+      ['PB002', 'PJ002', '11/11/2026', 'Tunai', '180000000'],
+      ['PB003', 'PJ003', '12/11/2026', 'Transfer', '220000000'],
+      ['PB004', 'PJ004', '13/11/2026', 'Tunai', '165000000'],
+      ['PB005', 'PJ005', '14/11/2026', 'Transfer', '210000000'],
+      ['PB006', 'PJ006', '15/11/2026', 'Tunai', '155000000'],
+      ['PB007', 'PJ007', '16/11/2026', 'Transfer', '195000000'],
+      ['PB008', 'PJ008', '17/11/2026', 'Tunai', '205000000'],
+      ['PB009', 'PJ009', '18/11/2026', 'Transfer', '175000000'],
+      ['PB010', 'PJ010', '19/11/2026', 'Tunai', '160000000']
     ];
 
     const nf3Kwitansi = [
       ['K001', 'PB001', 'KW001', '10/11/2026'],
-      ['K002', 'PB002', 'KW002', '15/11/2026'],
-      ['K003', 'PB003', 'KW003', '10/11/2026'],
-      ['K004', 'PB004', 'KW004', '15/11/2026'],
-      ['K005', 'PB005', 'KW005', '10/11/2026'],
+      ['K002', 'PB002', 'KW002', '11/11/2026'],
+      ['K003', 'PB003', 'KW003', '12/11/2026'],
+      ['K004', 'PB004', 'KW004', '13/11/2026'],
+      ['K005', 'PB005', 'KW005', '14/11/2026'],
       ['K006', 'PB006', 'KW006', '15/11/2026'],
-      ['K007', 'PB007', 'KW007', '10/11/2026'],
-      ['K008', 'PB008', 'KW008', '15/11/2026'],
-      ['K009', 'PB009', 'KW009', '10/11/2026'],
-      ['K010', 'PB010', 'KW010', '15/11/2026']
+      ['K007', 'PB007', 'KW007', '16/11/2026'],
+      ['K008', 'PB008', 'KW008', '17/11/2026'],
+      ['K009', 'PB009', 'KW009', '18/11/2026'],
+      ['K010', 'PB010', 'KW010', '19/11/2026']
     ];
 
     function showPage(page) {
@@ -380,6 +819,28 @@
     function addRow(table, row) {
       state[table].push(row);
       render();
+    }
+
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function handleDiagramUpload(targetKey, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        state[targetKey] = e.target.result;
+        render();
+      };
+      reader.readAsDataURL(file);
     }
 
     function updateNavActive() {
@@ -398,6 +859,114 @@
               : `<tr><td colspan="${headers.length}">Belum ada data</td></tr>`}
           </tbody>
         </table>
+      `;
+    }
+
+    function renderMatriks() {
+      const headerCells = daftarTabel8.map(t => `<th>${t}</th>`).join('');
+      const bodyRows = daftarTabel8.map(rowEntity => {
+        const cells = daftarTabel8.map(colEntity => {
+          if (rowEntity === colEntity) {
+            return `<td class="cell-self">-</td>`;
+          }
+          const rel = relasiMatriksMap[`${rowEntity}|${colEntity}`];
+          if (rel) {
+            return `<td class="cell-rel">${rel}</td>`;
+          }
+          return `<td>·</td>`;
+        }).join('');
+        return `<tr><th>${rowEntity}</th>${cells}</tr>`;
+      }).join('');
+
+      return `
+        <div class="box">
+          <h2>Tabel Utama &amp; Matriks Relasi Basis Data AMBATUCAR</h2>
+
+          <h3>Tabel Utama</h3>
+          ${renderTable(['No.', 'Nama Tabel', 'Fungsi'], tabelUtama)}
+
+          <h3>Matriks Relasi &amp; Kardinalitas (8x8)</h3>
+          <p>Keterangan kardinalitas: 1:1 = one to one, 1:N = one to many, N:1 = many to one.</p>
+          <div class="matrix-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr><th>Tabel \\ Relasi</th>${headerCells}</tr>
+              </thead>
+              <tbody>${bodyRows}</tbody>
+            </table>
+          </div>
+
+          <h3>Ringkasan Kunci &amp; Keterhubungan Tabel</h3>
+          ${renderTable(['Nama Tabel', 'Primary Key', 'Terhubung Dengan', 'Pola Kardinalitas'], ringkasanMatriks)}
+        </div>
+      `;
+    }
+
+    function renderERD() {
+      return `
+        <div class="box">
+          <h2>ERD (Entity Relationship Diagram) AMBATUCAR</h2>
+          <div class="diagram-showcase">
+            <div class="diagram-toolbar">
+              <span>Klik gambar untuk memperbesar</span>
+              <label style="flex-direction:row;align-items:center;gap:6px;margin:0;cursor:pointer;">
+                <span>Ganti / Muat File Lokal:</span>
+                <input type="file" accept="image/*" onchange="handleDiagramUpload('erdImageSrc', this)" style="margin:0;padding:3px;font-size:11px;max-width:190px;" />
+              </label>
+            </div>
+            <div class="diagram-frame">
+              <img src="${state.erdImageSrc}" alt="Diagram ERD AMBATUCAR" onclick="openLightbox(this.src)" />
+            </div>
+          </div>
+
+          <h3>Entitas &amp; Atribut</h3>
+          <div class="erd-grid">
+            ${erdEntities.map(e => `
+              <div class="erd-card">
+                <div class="erd-card-title">${e.entity}</div>
+                <div class="erd-attrs">
+                  ${e.attrs.map(a => `<span class="attr-pill ${a.key ? 'attr-key' : ''}">${a.name}</span>`).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <h3>Relasi &amp; Kardinalitas Entitas</h3>
+          ${renderTable(['Entitas 1', 'Relasi', 'Entitas 2', 'Kardinalitas'], erdRelasi)}
+        </div>
+      `;
+    }
+
+    function renderLRS() {
+      return `
+        <div class="box">
+          <h2>LRS (Logical Record Structure) AMBATUCAR</h2>
+          <div class="diagram-showcase">
+            <div class="diagram-toolbar">
+              <span>Klik gambar untuk memperbesar</span>
+              <label style="flex-direction:row;align-items:center;gap:6px;margin:0;cursor:pointer;">
+                <span>Ganti / Muat File Lokal:</span>
+                <input type="file" accept="image/*" onchange="handleDiagramUpload('lrsImageSrc', this)" style="margin:0;padding:3px;font-size:11px;max-width:190px;" />
+              </label>
+            </div>
+            <div class="diagram-frame">
+              <img src="${state.lrsImageSrc}" alt="Diagram LRS AMBATUCAR" onclick="openLightbox(this.src)" />
+            </div>
+          </div>
+
+          <h3>Struktur Record &amp; Tipe Data</h3>
+          <div class="lrs-grid">
+            ${lrsEntities.map(e => `
+              <div class="lrs-card">
+                <div class="lrs-card-title">${e.table}</div>
+                <ul>${e.fields.map(f => `<li>${f}</li>`).join('')}</ul>
+              </div>
+            `).join('')}
+          </div>
+
+          <h3>Relasi Kunci (Primary Key &amp; Foreign Key)</h3>
+          ${renderTable(['Sumber (PK)', 'Tujuan (FK)', 'Keterangan Relasi'], lrsRelasi)}
+        </div>
       `;
     }
 
@@ -659,8 +1228,6 @@
             <h2>Profil AMBATUCAR</h2>
             <p>AMBATUCAR merupakan sebuah usaha showroom mobil bekas yang bergerak di bidang jual beli kendaraan roda empat untuk memberikan kemudahan kepada masyarakat yang ingin membeli maupun menjual mobil bekas dengan proses yang lebih mudah, aman, dan terorganisir.</p>
             <p>Kegiatan usaha meliputi pembelian mobil dari pemilik sebelumnya, pencatatan persediaan kendaraan, pendaftaran customer, pemesanan kendaraan (DP), transaksi penjualan, pembayaran (transfer bank maupun tunai), penerbitan kwitansi, serta pengiriman kendaraan ke alamat yang telah ditentukan.</p>
-            <h3>Tabel Utama</h3>
-            ${renderTable(['No.', 'Nama Tabel', 'Fungsi'], tabelUtama)}
           </div>
         `;
         return;
@@ -671,37 +1238,75 @@
         return;
       }
 
+      if (state.page === 'erd') {
+        el.innerHTML = renderERD();
+        return;
+      }
+
+      if (state.page === 'lrs') {
+        el.innerHTML = renderLRS();
+        return;
+      }
+
+      if (state.page === 'matriks') {
+        el.innerHTML = renderMatriks();
+        return;
+      }
+
       if (state.page === 'normalisasi') {
         el.innerHTML = `
           <div class="box">
             <h2>Normalisasi Sistem Basis Data AMBATUCAR</h2>
 
+            <h3>5.1 Pengertian Normalisasi</h3>
+            <p>Normalisasi merupakan proses pengorganisasian data dalam database untuk mengurangi pengulangan data (*redundancy*), mencegah terjadinya anomali data (*insert*, *update*, dan *delete* anomaly), serta menjaga struktur data agar lebih teratur dan konsisten. Normalisasi dilakukan secara bertahap melalui tahapan 1NF, 2NF, dan 3NF.</p>
+
             <h3>5.2 First Normal Form (1NF)</h3>
-            <p>Sebelum normalisasi (10 baris):</p>
+            <p>First Normal Form (1NF) merupakan tahap normalisasi yang bertujuan memastikan setiap kolom hanya memiliki satu nilai (*atomic value*), tidak terdapat data ganda dalam satu atribut, serta tidak ada pengulangan grup kolom.</p>
+            <div class="note-box">
+              <strong>Penjelasan 1NF:</strong> Pada contoh sebelum normalisasi, beberapa transaksi memiliki lebih dari satu metode pembayaran dalam satu kolom (seperti <code>Transfer, Tunai</code>). Setelah dilakukan 1NF, setiap kolom hanya berisi satu nilai tunggal per baris sehingga data lebih terstruktur dan mudah diolah.
+            </div>
+            <p>Contoh tabel sebelum normalisasi (10 baris):</p>
             ${renderTable(['ID Penjualan', 'Nama Customer', 'Mobil', 'Pembayaran'], nf1Sebelum)}
             <p>Setelah dilakukan 1NF (10 baris):</p>
             ${renderTable(['ID Penjualan', 'Nama Customer', 'Mobil', 'Pembayaran'], nf1Sesudah)}
+            <p>Setelah dilakukan 1NF, setiap kolom hanya berisi satu nilai dan setiap kode transaksi <code>PJ001</code>–<code>PJ010</code> tercatat unik per baris.</p>
 
             <h3>5.3 Second Normal Form (2NF)</h3>
-            <p>Sebelum 2NF (10 baris):</p>
+            <p>Second Normal Form (2NF) merupakan tahap normalisasi setelah 1NF yang mensyaratkan tabel sudah berbentuk 1NF dan bertujuan menghilangkan ketergantungan sebagian (*partial dependency*) terhadap primary key.</p>
+            <div class="note-box">
+              <strong>Penjelasan 2NF:</strong> Informasi pelanggan (<code>ID Customer</code>, <code>Nama Customer</code>) dan informasi kendaraan (<code>ID Unit</code>, <code>Nama Mobil</code>, <code>Harga Jual</code>) dipisahkan dari tabel penjualan ke tabel master masing-masing dengan kode unik (<code>C001</code>–<code>C010</code> dan <code>U001</code>–<code>U010</code>) agar tidak terjadi pengulangan data.
+            </div>
+            <p>Contoh tabel sebelum 2NF (10 baris):</p>
             ${renderTable(['ID Penjualan', 'ID Customer', 'Nama Customer', 'ID Unit', 'Nama Mobil', 'Harga Jual'], nf2Sebelum)}
-            <p>Setelah dilakukan 2NF — Tabel Data Customer (10 baris):</p>
+            <p>Setelah dilakukan 2NF, tabel dibagi menjadi:</p>
+            <p><strong>Tabel Data Customer</strong> (10 baris):</p>
             ${renderTable(['ID Customer', 'Nama Customer'], nf2Customer)}
-            <p>Setelah dilakukan 2NF — Tabel Data Unit (10 baris):</p>
+            <p><strong>Tabel Data Unit</strong> (10 baris):</p>
             ${renderTable(['ID Unit', 'Nama Mobil', 'Harga Jual'], nf2Unit)}
-            <p>Setelah dilakukan 2NF — Tabel Data Penjualan (10 baris):</p>
+            <p><strong>Tabel Data Penjualan</strong> (10 baris):</p>
             ${renderTable(['ID Penjualan', 'ID Customer', 'ID Unit'], nf2Penjualan)}
+            <p>Setelah dilakukan 2NF, data customer, unit mobil, dan penjualan dipisahkan ke dalam tabel masing-masing dengan kode yang unik dan terstruktur.</p>
 
             <h3>5.4 Third Normal Form (3NF)</h3>
-            <p>Sebelum 3NF (10 baris):</p>
+            <p>Third Normal Form (3NF) merupakan tahap normalisasi setelah 2NF yang mensyaratkan tabel sudah memenuhi 2NF dan bertujuan menghilangkan ketergantungan transitif (*transitive dependency*), yaitu ketergantungan atribut non-key terhadap atribut non-key lainnya.</p>
+            <div class="note-box">
+              <strong>Penjelasan 3NF:</strong> Informasi dokumen kwitansi (<code>ID Kwitansi</code>, <code>No. Kwitansi</code>, <code>Tanggal Kwitansi</code>) dipisahkan ke tabel <code>Kwitansi</code> yang merujuk ke <code>ID Pembayaran</code>, sehingga setiap kode pembayaran (<code>PB001</code>–<code>PB010</code>) dan kwitansi (<code>K001</code>–<code>K010</code> / <code>KW001</code>–<code>KW010</code>) berdiri sendiri tanpa duplikasi.
+            </div>
+            <p>Contoh tabel sebelum 3NF (10 baris):</p>
             ${renderTable(['ID Pembayaran', 'ID Penjualan', 'Tanggal Pembayaran', 'Metode', 'Jumlah Bayar', 'No. Kwitansi', 'Tanggal Kwitansi'], nf3Sebelum)}
-            <p>Setelah dilakukan 3NF — Tabel Data Pembayaran (10 baris):</p>
+            <p>Setelah dilakukan 3NF, tabel dibagi menjadi:</p>
+            <p><strong>Tabel Data Pembayaran</strong> (10 baris):</p>
             ${renderTable(['ID Pembayaran', 'ID Penjualan', 'Tanggal Pembayaran', 'Metode Pembayaran', 'Jumlah Bayar'], nf3Pembayaran)}
-            <p>Setelah dilakukan 3NF — Tabel Kwitansi (10 baris):</p>
+            <p><strong>Tabel Kwitansi</strong> (10 baris):</p>
             ${renderTable(['ID Kwitansi', 'ID Pembayaran', 'No. Kwitansi', 'Tanggal Kwitansi'], nf3Kwitansi)}
+            <p>Setelah dilakukan 3NF, data pembayaran dan kwitansi dipisahkan sehingga setiap data memiliki struktur yang lebih teratur dan memudahkan pencarian maupun pengelolaan informasi.</p>
 
             <h3>5.5 Hasil Normalisasi</h3>
+            <p>Berdasarkan proses normalisasi dari 1NF, 2NF, hingga 3NF, database AMBATUCAR memiliki struktur tabel yang lebih terorganisir dan saling berhubungan.</p>
+            <p>Hasil normalisasi pada sistem AMBATUCAR terdiri dari delapan tabel utama, yaitu:</p>
             ${renderTable(['No.', 'Nama Tabel', 'Fungsi'], tabelUtama)}
+            <p>Dengan adanya normalisasi, data pada database AMBATUCAR menjadi lebih terstruktur, mengurangi pengulangan data, serta mempermudah pengelolaan informasi dan transaksi showroom.</p>
           </div>
         `;
       }
